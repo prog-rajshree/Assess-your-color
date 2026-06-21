@@ -1,0 +1,86 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+:root {
+  /* Warm-neutral instrument palette. Deliberately quiet: the page's
+     only job is to frame whatever colors the user picks in the live
+     preview, so the chrome around it must never compete for attention.
+     One accent only (instrument-blue), reserved for focus states and
+     the single primary action. */
+  --color-paper: #fafaf9;
+  --color-surface: #ffffff;
+  --color-ink: #18181b;
+  --color-ink-muted: #52525b;
+  --color-ink-faint: #a1a1aa;
+  --color-border: #e4e4e7;
+  --color-accent: #2563eb;
+  --color-accent-soft: #eff4ff;
+
+  /* Pass/fail are communicated with shape + label, not color alone,
+     so the tool itself stays usable for colorblind visitors. These
+     tokens style the supporting background, not the only signal. */
+  --color-pass-bg: #f0fdf4;
+  --color-pass-ink: #166534;
+  --color-fail-bg: #fef2f2;
+  --color-fail-ink: #991b1b;
+}
+
+@theme inline {
+  --color-paper: var(--color-paper);
+  --color-surface: var(--color-surface);
+  --color-ink: var(--color-ink);
+  --color-ink-muted: var(--color-ink-muted);
+  --color-ink-faint: var(--color-ink-faint);
+  --color-border: var(--color-border);
+  --color-accent: var(--color-accent);
+  --color-accent-soft: var(--color-accent-soft);
+  --color-pass-bg: var(--color-pass-bg);
+  --color-pass-ink: var(--color-pass-ink);
+  --color-fail-bg: var(--color-fail-bg);
+  --color-fail-ink: var(--color-fail-ink);
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', monospace;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Native color swatch styling so the <input type="color"> well reads
+   as a deliberate UI element rather than the unstyled browser default. */
+input[type='color'] {
+  appearance: none;
+  -webkit-appearance: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+input[type='color']::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+input[type='color']::-webkit-color-swatch {
+  border: none;
+  border-radius: 10px;
+}
+input[type='color']::-moz-color-swatch {
+  border: none;
+  border-radius: 10px;
+}
